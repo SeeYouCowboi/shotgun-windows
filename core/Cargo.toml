@@ -1,0 +1,53 @@
+[package]
+name = "shotgun-core"
+version = "0.1.0"
+edition = "2021"
+authors = ["Shotgun Team"]
+license = "MIT"
+description = "Core library for Shotgun USB display/collaboration system"
+
+[lib]
+name = "shotgun_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Protocol
+prost = "0.13"
+prost-types = "0.13"
+
+# Audio
+cpal = "0.15"
+
+# Windows API
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_UI_Shell",
+    "Win32_Graphics_Gdi",
+] }
+clipboard-win = "5.4"
+
+# Input
+rdev = "0.5"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Utilities
+bytes = "1"
+
+[build-dependencies]
+prost-build = "0.13"

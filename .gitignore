@@ -1,0 +1,47 @@
+# Rust
+/target/
+core/target/
+**/*.rs.bk
+Cargo.lock
+
+# C# / .NET
+ui/bin/
+ui/obj/
+*.user
+*.suo
+.vs/
+*.csproj.user
+*.sln.docstates
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.so
+*.dylib
+*.lib
+*.exp
+
+# Protocol submodule
+protocol/
+!protocol/.git
+
+# Environment files
+.env
+.env.local
+
+# Backup files
+*~

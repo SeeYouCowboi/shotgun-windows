@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Shotgun.UI</RootNamespace>
+    <AssemblyName>Shotgun</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>Shotgun Team</Authors>
+    <Description>USB Display and Collaboration System for Android Tablets</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="1.1.0" />
+  </ItemGroup>
+
+  <!-- Copy Rust DLL to output directory -->
+  <ItemGroup>
+    <None Include="..\core\target\release\shotgun_core.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          Link="shotgun_core.dll"
+          Condition="Exists('..\core\target\release\shotgun_core.dll')" />
+  </ItemGroup>
+
+</Project>
