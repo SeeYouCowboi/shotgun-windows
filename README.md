@@ -23,22 +23,29 @@ Windows client for the Shotgun USB Android Tablet Secondary Display System.
 2. Install [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 3. Install Android SDK Platform Tools (for ADB)
 
+### Clone with Submodules
+
+This repository uses Git submodules for protocol definitions. Clone with:
+
+```bash
+git clone --recurse-submodules https://github.com/FatedBishop/shotgun-windows.git
+```
+
+Or if you already cloned without submodules:
+
+```bash
+git submodule update --init --recursive
+```
+
 ### Build Steps
 
-1. Clone this repository and the protocol repository as a submodule:
-   ```bash
-   git clone https://github.com/FatedBishop/shotgun-windows.git
-   cd shotgun-windows
-   git submodule add https://github.com/FatedBishop/shotgun-protocol.git protocol
-   ```
-
-2. Build the Rust core library:
+1. Build the Rust core library:
    ```bash
    cd core
    cargo build --release
    ```
 
-3. Build the C# UI application:
+2. Build the C# UI application:
    ```bash
    cd ../ui
    dotnet build
@@ -58,7 +65,21 @@ The Windows client consists of:
 
 - **Rust Core Library**: Handles low-level ADB communication, protocol parsing, audio playback, and input injection
 - **C# WPF UI**: User interface built with .NET 8 and WPF
-- **Protocol Integration**: Uses protobuf messages defined in the `shotgun-protocol` repository
+- **Protocol Integration**: Uses protobuf messages defined in the `protocol` submodule
+
+## Submodule Management
+
+To update the protocol submodule to the latest version:
+
+```bash
+git submodule update --remote --merge
+```
+
+To check submodule status:
+
+```bash
+git submodule status
+```
 
 ## License
 
